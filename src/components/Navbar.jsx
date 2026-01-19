@@ -9,6 +9,7 @@ const Navbar = () => {
   const navLinks = [
     { name: 'Ana Sayfa', path: '/' },
     { name: 'Projeler', path: '/projeler' },
+    { name: 'Yayınlar', path: '/yayinlar' },
     { name: 'Blog', path: '/blog' },
     { name: 'Hakkımda', path: '/hakkimda' },
   ];
@@ -21,8 +22,8 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" className="font-bold text-xl text-primary-600 dark:text-primary-400">
-            {siteConfig.name.split(' ')[0]}
-            <span className="text-gray-900 dark:text-white">.dev</span>
+            SKG
+            <span className="text-gray-900 dark:text-white">.ai</span>
           </Link>
 
           {/* Desktop Nav */}

@@ -14,7 +14,7 @@ const ProjectCard = ({ project }) => {
   return (
     <div className="card group">
       {/* Image placeholder */}
-      <div className="aspect-video bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center">
+      <div className="aspect-video bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center relative">
         {project.image ? (
           <img
             src={project.image}
@@ -26,13 +26,29 @@ const ProjectCard = ({ project }) => {
             {project.title.charAt(0)}
           </span>
         )}
+        {/* Platform badge */}
+        {project.platform && (
+          <span className="absolute top-3 right-3 px-2 py-1 text-xs font-medium bg-black/50 text-white rounded">
+            {project.platform}
+          </span>
+        )}
       </div>
 
       <div className="p-5">
         {/* Status badge */}
-        <span className={`inline-block px-2 py-1 text-xs font-medium rounded-full mb-3 ${statusColors[project.status]}`}>
-          {statusLabels[project.status]}
-        </span>
+        <div className="flex items-center gap-2 mb-3">
+          <span className={`inline-block px-2 py-1 text-xs font-medium rounded-full ${statusColors[project.status]}`}>
+            {statusLabels[project.status]}
+          </span>
+          {project.playStore && (
+            <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300 rounded-full">
+              <svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 20.5v-17c0-.83.67-1.5 1.5-1.5.31 0 .62.1.88.27L21.5 12l-16.12 9.73c-.26.17-.57.27-.88.27-.83 0-1.5-.67-1.5-1.5z"/>
+              </svg>
+              Play Store
+            </span>
+          )}
+        </div>
 
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
           {project.title}

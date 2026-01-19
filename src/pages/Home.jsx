@@ -1,10 +1,9 @@
 import { Link } from 'react-router-dom';
-import { siteConfig, aboutMe, projects, blogPosts } from '../data/content';
+import { siteConfig, aboutMe, projects, publications, blogPosts } from '../data/content';
 import ProjectCard from '../components/ProjectCard';
 import BlogCard from '../components/BlogCard';
 
 const Home = () => {
-  // En son 3 proje ve 2 blog yazısı
   const recentProjects = projects.slice(0, 3);
   const recentPosts = blogPosts.slice(0, 2);
 
@@ -26,16 +25,20 @@ const Home = () => {
             </span>
           </h1>
 
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-10">
+          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-4">
             {siteConfig.description}
+          </p>
+
+          <p className="text-sm text-gray-500 dark:text-gray-400 mb-10">
+            {aboutMe.education.university} - {aboutMe.education.department}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link to="/projeler" className="btn-primary">
               Projelerimi Gör
             </Link>
-            <Link to="/hakkimda" className="btn-secondary">
-              Hakkımda
+            <Link to="/yayinlar" className="btn-secondary">
+              Akademik Yayınlar
             </Link>
           </div>
 
@@ -69,28 +72,40 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Skills Preview */}
-      <section className="py-20 bg-white dark:bg-gray-800">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="section-title">Teknolojiler</h2>
-            <p className="section-subtitle mx-auto">
-              Projelerimde kullandığım teknolojiler ve araçlar
-            </p>
-          </div>
-
-          <div className="flex flex-wrap justify-center gap-4">
-            {aboutMe.skills.map((skill) => (
-              <span
-                key={skill}
-                className="px-6 py-3 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg font-medium"
-              >
-                {skill}
+      {/* Publication Highlight */}
+      {publications.length > 0 && (
+        <section className="py-16 bg-primary-50 dark:bg-primary-900/20">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-8">
+              <span className="inline-block px-3 py-1 bg-primary-100 dark:bg-primary-800 text-primary-700 dark:text-primary-300 rounded-full text-sm font-medium mb-4">
+                Akademik Yayın
               </span>
-            ))}
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">
+                {publications[0].title}
+              </h2>
+              <p className="text-gray-600 dark:text-gray-400 mt-2">
+                {publications[0].journal} - {publications[0].year}
+              </p>
+            </div>
+            <p className="text-center text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-6">
+              {publications[0].description}
+            </p>
+            <div className="text-center">
+              <a
+                href={publications[0].url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary inline-flex items-center gap-2"
+              >
+                Makaleyi Oku
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Recent Projects */}
       <section className="py-20 bg-gray-50 dark:bg-gray-900">
@@ -99,7 +114,7 @@ const Home = () => {
             <div>
               <h2 className="section-title">Projeler</h2>
               <p className="section-subtitle">
-                Son projelerim ve üzerinde çalıştıklarım
+                Üzerinde çalıştığım ve tamamladığım projeler
               </p>
             </div>
             <Link
@@ -128,39 +143,35 @@ const Home = () => {
       </section>
 
       {/* Recent Blog Posts */}
-      <section className="py-20 bg-white dark:bg-gray-800">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-12">
-            <div>
-              <h2 className="section-title">Blog</h2>
-              <p className="section-subtitle">
-                Yazılım ve teknoloji üzerine yazılarım
-              </p>
+      {recentPosts.length > 0 && (
+        <section className="py-20 bg-white dark:bg-gray-800">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between mb-12">
+              <div>
+                <h2 className="section-title">Blog</h2>
+                <p className="section-subtitle">
+                  Yapay zeka ve teknoloji üzerine yazılarım
+                </p>
+              </div>
+              <Link
+                to="/blog"
+                className="hidden sm:flex items-center gap-2 text-primary-600 dark:text-primary-400 hover:underline"
+              >
+                Tümünü Gör
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </Link>
             </div>
-            <Link
-              to="/blog"
-              className="hidden sm:flex items-center gap-2 text-primary-600 dark:text-primary-400 hover:underline"
-            >
-              Tümünü Gör
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </Link>
-          </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
-            {recentPosts.map((post) => (
-              <BlogCard key={post.id} post={post} />
-            ))}
+            <div className="grid md:grid-cols-2 gap-6">
+              {recentPosts.map((post) => (
+                <BlogCard key={post.id} post={post} />
+              ))}
+            </div>
           </div>
-
-          <div className="mt-8 text-center sm:hidden">
-            <Link to="/blog" className="btn-secondary">
-              Tüm Yazıları Gör
-            </Link>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* CTA Section */}
       <section className="py-20 bg-primary-600 dark:bg-primary-700">
@@ -169,7 +180,7 @@ const Home = () => {
             Birlikte Çalışalım
           </h2>
           <p className="text-primary-100 text-lg mb-8">
-            Bir projeniz mi var? Benimle iletişime geçin.
+            Yapay zeka projeleri, akademik işbirlikleri veya danışmanlık için benimle iletişime geçin.
           </p>
           <a
             href={`mailto:${siteConfig.email}`}

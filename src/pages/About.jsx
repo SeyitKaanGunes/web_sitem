@@ -14,7 +14,6 @@ const About = () => {
           {/* Avatar / Image */}
           <div className="md:col-span-1">
             <div className="aspect-square rounded-2xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center overflow-hidden">
-              {/* Profil fotoğrafın varsa buraya ekleyebilirsin */}
               <span className="text-6xl text-white font-bold">
                 {siteConfig.name.split(' ').map(n => n[0]).join('')}
               </span>
@@ -48,19 +47,22 @@ const About = () => {
                   </svg>
                 </a>
               )}
-              {siteConfig.social.twitter && (
-                <a
-                  href={siteConfig.social.twitter}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-                  aria-label="Twitter"
-                >
-                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                  </svg>
-                </a>
-              )}
+            </div>
+
+            {/* Education Card */}
+            <div className="mt-6 p-4 bg-gray-50 dark:bg-gray-800 rounded-xl">
+              <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase mb-2">
+                Eğitim
+              </h3>
+              <p className="font-medium text-gray-900 dark:text-white">
+                {aboutMe.education.university}
+              </p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                {aboutMe.education.department}
+              </p>
+              <span className="inline-block mt-2 px-2 py-1 text-xs bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300 rounded">
+                {aboutMe.education.status}
+              </span>
             </div>
           </div>
 
@@ -71,27 +73,27 @@ const About = () => {
             </h2>
 
             <div className="text-gray-600 dark:text-gray-300 space-y-4 mb-8">
-              {aboutMe.description.split('\n').map((paragraph, index) => (
+              {aboutMe.description.split('\n').filter(p => p.trim()).map((paragraph, index) => (
                 <p key={index}>{paragraph.trim()}</p>
               ))}
             </div>
 
-            {/* Skills */}
-            <div className="mb-8">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-                Yetenekler & Teknolojiler
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {aboutMe.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg text-sm"
-                  >
-                    {skill}
-                  </span>
-                ))}
+            {/* Play Store */}
+            {siteConfig.playStore && (
+              <div className="mb-8 p-4 bg-green-50 dark:bg-green-900/20 rounded-xl border border-green-200 dark:border-green-800">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-green-100 dark:bg-green-800 rounded-lg">
+                    <svg className="w-6 h-6 text-green-600 dark:text-green-400" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M3 20.5v-17c0-.83.67-1.5 1.5-1.5.31 0 .62.1.88.27L21.5 12l-16.12 9.73c-.26.17-.57.27-.88.27-.83 0-1.5-.67-1.5-1.5z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <p className="text-sm text-green-600 dark:text-green-400">Google Play Store</p>
+                    <p className="font-medium text-gray-900 dark:text-white">{siteConfig.playStore}</p>
+                  </div>
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Contact */}
             <div className="p-6 bg-gray-50 dark:bg-gray-800 rounded-xl">
@@ -99,7 +101,7 @@ const About = () => {
                 Benimle İletişime Geç
               </h3>
               <p className="text-gray-600 dark:text-gray-400 mb-4">
-                Proje fikirlerin, iş birlikleri veya sadece merhaba demek için bana ulaşabilirsin.
+                Yapay zeka projeleri, akademik işbirlikleri veya danışmanlık için bana ulaşabilirsin.
               </p>
               <a
                 href={`mailto:${siteConfig.email}`}
